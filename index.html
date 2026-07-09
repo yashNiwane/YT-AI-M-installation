@@ -1,0 +1,1679 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>YT-AI-M Setup Guide</title>
+  <!-- Google Fonts: Outfit & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --bg-color: #f8fafc;
+      --card-bg: #ffffff;
+      --card-border: #e2e8f0;
+      --card-border-hover: #10b981;
+      --text-main: #1e293b;
+      --text-muted: #64748b;
+      --primary: #10b981; /* Premium Emerald */
+      --primary-hover: #059669;
+      --primary-glow: rgba(16, 185, 129, 0.12);
+      --accent: #0ea5e9; /* Sky Blue */
+      --accent-glow: rgba(14, 165, 233, 0.12);
+      --success: #10b981;
+      --success-glow: rgba(16, 185, 129, 0.12);
+      --code-bg: #0f172a; /* Dark charcoal code background */
+      --font-family: 'Outfit', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: 'JetBrains Mono', SFMono-Regular, Consolas, monospace;
+      --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-color);
+      background-image: 
+        radial-gradient(at 0% 0%, rgba(16, 185, 129, 0.05) 0px, transparent 50%),
+        radial-gradient(at 100% 100%, rgba(14, 165, 233, 0.04) 0px, transparent 50%);
+      background-attachment: fixed;
+      color: var(--text-main);
+      font-family: var(--font-family);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      padding: 0 0 80px 0;
+      overflow-x: hidden; /* Prevent body-level horizontal scrolling */
+    }
+
+    /* Container */
+    .container {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 0 24px;
+      width: 100%;
+    }
+
+    /* Header */
+    header {
+      padding: 60px 0 40px;
+      text-align: center;
+      position: relative;
+    }
+
+    .header-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(16, 185, 129, 0.08);
+      border: 1px solid rgba(16, 185, 129, 0.2);
+      color: var(--primary-hover);
+      padding: 6px 14px;
+      border-radius: 100px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+      letter-spacing: 0.02em;
+    }
+
+    header h1 {
+      font-size: 2.8rem;
+      font-weight: 800;
+      color: #0f172a;
+      letter-spacing: -0.03em;
+      margin-bottom: 12px;
+      line-height: 1.15;
+    }
+
+    header p {
+      font-size: 1.1rem;
+      color: var(--text-muted);
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    /* Dashboard Panel */
+    .dashboard-panel {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 20px;
+      padding: 28px;
+      margin-bottom: 40px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 28px;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02), 0 2px 4px rgba(0, 0, 0, 0.01);
+    }
+
+    .progress-info {
+      flex: 1;
+      min-width: 280px;
+    }
+
+    .progress-title {
+      font-weight: 700;
+      font-size: 1.1rem;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: #0f172a;
+    }
+
+    .progress-bar-container {
+      background: #f1f5f9;
+      border-radius: 99px;
+      height: 10px;
+      width: 100%;
+      overflow: hidden;
+      border: 1px solid #e2e8f0;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      border-radius: 99px;
+      transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .progress-text {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-top: 10px;
+      font-family: var(--font-mono);
+      font-weight: 500;
+    }
+
+    .platform-selector {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .platform-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      letter-spacing: 0.05em;
+    }
+
+    .os-tabs {
+      display: flex;
+      gap: 6px;
+      background: #f1f5f9;
+      padding: 4px;
+      border-radius: 12px;
+      border: 1px solid #e2e8f0;
+    }
+
+    .os-tab-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-family: var(--font-family);
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: var(--transition);
+    }
+
+    .os-tab-btn:hover {
+      color: #0f172a;
+    }
+
+    .os-tab-btn.active {
+      background: var(--card-bg);
+      color: var(--primary-hover);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05), 0 1px 3px rgba(0, 0, 0, 0.02);
+    }
+
+    /* Main Grid - Critical Layout Resolution: Use minmax(0, 1fr) to prevent overflow */
+    .layout-grid {
+      display: grid;
+      grid-template-columns: 280px minmax(0, 1fr);
+      gap: 32px;
+      align-items: start;
+    }
+
+    /* Sidebar Navigation */
+    .sidebar {
+      position: sticky;
+      top: 32px;
+      z-index: 90;
+    }
+
+    .nav-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 18px;
+      padding: 16px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.01);
+    }
+
+    .nav-card-title {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+      padding-left: 8px;
+    }
+
+    .nav-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .nav-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px;
+      color: var(--text-muted);
+      text-decoration: none;
+      border-radius: 10px;
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: var(--transition);
+      gap: 12px;
+    }
+
+    .nav-link:hover, .nav-link.active {
+      color: #0f172a;
+      background: #f8fafc;
+    }
+
+    .nav-link.active {
+      background: rgba(16, 185, 129, 0.06);
+      color: var(--primary-hover);
+      font-weight: 600;
+    }
+
+    .nav-link-content {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .nav-link-content span {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .nav-icon {
+      width: 16px;
+      height: 16px;
+      fill: currentColor;
+      flex-shrink: 0;
+    }
+
+    .nav-check {
+      width: 18px;
+      height: 18px;
+      border: 1.5px solid var(--card-border);
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      color: transparent;
+      transition: var(--transition);
+      background: #f8fafc;
+      flex-shrink: 0;
+    }
+
+    .nav-link.completed .nav-check {
+      background: var(--success);
+      border-color: var(--success);
+      color: white;
+    }
+
+    /* Content Area */
+    .content-area {
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+      min-width: 0; /* Enable shrinking */
+    }
+
+    .section-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 20px;
+      padding: 32px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.01);
+      transition: var(--transition);
+      scroll-margin-top: 32px;
+      min-width: 0; /* Enable shrinking */
+    }
+
+    .section-card:hover {
+      border-color: rgba(16, 185, 129, 0.25);
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #f1f5f9;
+      padding-bottom: 16px;
+      margin-bottom: 24px;
+    }
+
+    .section-title {
+      font-size: 1.5rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: #0f172a;
+      letter-spacing: -0.02em;
+    }
+
+    .section-title-icon {
+      font-size: 1.6rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .section-desc {
+      color: var(--text-muted);
+      margin-bottom: 24px;
+      font-size: 1rem;
+    }
+
+    /* Steps list */
+    .step-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .step-item {
+      position: relative;
+      padding-left: 36px;
+    }
+
+    .step-item::before {
+      content: "";
+      position: absolute;
+      left: 12px;
+      top: 10px;
+      width: 6px;
+      height: 6px;
+      background: var(--primary);
+      border-radius: 50%;
+    }
+
+    .step-title-row {
+      margin-bottom: 6px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 6px;
+    }
+
+    .step-number {
+      font-weight: 700;
+      color: var(--primary-hover);
+      font-family: var(--font-mono);
+      font-size: 0.9rem;
+    }
+
+    .step-title-text {
+      font-weight: 600;
+      color: #0f172a;
+      font-size: 1.05rem;
+    }
+
+    h3 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #0f172a;
+      margin: 28px 0 12px;
+    }
+
+    /* Alerts */
+    .alert-box {
+      border-radius: 12px;
+      padding: 16px;
+      margin: 20px 0;
+      display: flex;
+      gap: 12px;
+      border: 1px solid transparent;
+    }
+
+    .alert-box.info {
+      background: #f0f9ff;
+      border-color: #bae6fd;
+    }
+
+    .alert-box.info .alert-icon { color: var(--accent); }
+
+    .alert-box.warning {
+      background: #fffbeb;
+      border-color: #fde68a;
+    }
+
+    .alert-box.warning .alert-icon { color: #d97706; }
+
+    .alert-icon {
+      font-size: 1.2rem;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .alert-content {
+      font-size: 0.925rem;
+      color: #334155;
+    }
+
+    /* Code Blocks with Critical Scroll Resolution */
+    .code-container {
+      background: var(--code-bg);
+      border-radius: 12px;
+      border: 1px solid #334155;
+      margin: 16px 0;
+      overflow: hidden;
+      width: 100%;
+      min-width: 0; /* Shrink check */
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+    }
+
+    .code-header {
+      background: rgba(255, 255, 255, 0.02);
+      padding: 8px 16px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .code-lang {
+      font-family: var(--font-mono);
+      font-size: 0.725rem;
+      color: #94a3b8;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .copy-btn {
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 6px;
+      color: #94a3b8;
+      padding: 4px 10px;
+      font-size: 0.725rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: var(--transition);
+    }
+
+    .copy-btn:hover {
+      border-color: var(--primary);
+      color: white;
+      background: rgba(16, 185, 129, 0.08);
+    }
+
+    .copy-btn.copied {
+      border-color: var(--success);
+      color: var(--success);
+      background: rgba(16, 185, 129, 0.08);
+    }
+
+    .code-body {
+      padding: 16px;
+      overflow-x: auto; /* Enable scrollbar on overflow */
+      width: 100%;
+      max-width: 100%;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    /* Firefox scrollbar spacing */
+    .code-body {
+      scrollbar-color: #475569 #0f172a;
+      scrollbar-width: thin;
+    }
+
+    /* Webkit scrollbar for code blocks */
+    .code-body::-webkit-scrollbar {
+      height: 6px;
+    }
+    .code-body::-webkit-scrollbar-track {
+      background: #0f172a;
+    }
+    .code-body::-webkit-scrollbar-thumb {
+      background: #475569;
+      border-radius: 3px;
+    }
+    .code-body::-webkit-scrollbar-thumb:hover {
+      background: #64748b;
+    }
+
+    pre {
+      margin: 0;
+      white-space: pre; /* Keep formatting */
+      word-wrap: normal;
+    }
+
+    code {
+      font-family: var(--font-mono);
+      font-size: 0.875rem;
+      color: #38bdf8;
+      display: block; /* Avoid inline wrapping breaks */
+    }
+
+    .os-specific {
+      display: none;
+    }
+
+    .os-specific.active {
+      display: block;
+    }
+
+    /* Checklist Section */
+    .checklist-container {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .checklist-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 14px 16px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .checklist-row:hover {
+      background: #f1f5f9;
+      border-color: #cbd5e1;
+    }
+
+    .checklist-row.checked {
+      background: rgba(16, 185, 129, 0.03);
+      border-color: rgba(16, 185, 129, 0.2);
+    }
+
+    .checklist-check {
+      width: 20px;
+      height: 20px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: transparent;
+      font-size: 11px;
+      flex-shrink: 0;
+      margin-top: 2px;
+      background: white;
+      transition: var(--transition);
+    }
+
+    .checklist-row.checked .checklist-check {
+      background: var(--success);
+      border-color: var(--success);
+      color: white;
+    }
+
+    .checklist-content h4 {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #0f172a;
+      margin-bottom: 2px;
+      transition: var(--transition);
+    }
+
+    .checklist-row.checked .checklist-content h4 {
+      text-decoration: line-through;
+      color: var(--text-muted);
+    }
+
+    .checklist-content p {
+      font-size: 0.85rem;
+      margin: 0;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 40px 0;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      border-top: 1px solid #e2e8f0;
+      margin-top: 60px;
+    }
+
+    /* ========================================================
+       RESPONSIVENESS AND MOBILE LAYOUTS
+       ======================================================== */
+    @media (max-width: 900px) {
+      .layout-grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+
+      .sidebar {
+        position: sticky;
+        top: 0;
+        width: 100%;
+        background: var(--bg-color);
+        padding: 8px 0;
+        margin-bottom: 8px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02);
+      }
+
+      .nav-card {
+        padding: 8px 12px;
+        border-radius: 12px;
+      }
+
+      .nav-card-title {
+        display: none;
+      }
+
+      .nav-list {
+        flex-direction: row;
+        overflow-x: auto;
+        padding-bottom: 4px;
+        -webkit-overflow-scrolling: touch;
+        gap: 8px;
+        scroll-snap-type: x mandatory;
+      }
+
+      .nav-list li {
+        scroll-snap-align: start;
+      }
+
+      .nav-link {
+        padding: 8px 16px;
+        white-space: nowrap;
+        border-left: none !important;
+        border-bottom: 2px solid transparent;
+        font-size: 0.9rem;
+        background: #f1f5f9;
+      }
+
+      .nav-link:hover, .nav-link.active {
+        background: rgba(16, 185, 129, 0.05);
+        border-radius: 8px;
+      }
+
+      .nav-link.active {
+        border-bottom-color: var(--primary);
+        font-weight: 600;
+        color: var(--primary-hover);
+      }
+      
+      .nav-check {
+        margin-left: 6px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      body {
+        padding-bottom: 40px;
+      }
+
+      header {
+        padding: 40px 0 24px;
+      }
+
+      header h1 {
+        font-size: 2.2rem;
+      }
+
+      header p {
+        font-size: 1rem;
+      }
+
+      .dashboard-panel {
+        padding: 20px;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 16px;
+      }
+
+      .progress-info {
+        min-width: 100%;
+      }
+
+      .platform-selector {
+        width: 100%;
+      }
+
+      .os-tabs {
+        width: 100%;
+      }
+
+      .os-tab-btn {
+        flex: 1;
+        justify-content: center;
+        padding: 10px;
+      }
+
+      .section-card {
+        padding: 20px 16px;
+        border-radius: 16px;
+      }
+
+      .section-title {
+        font-size: 1.3rem;
+      }
+
+      .step-item {
+        padding-left: 24px;
+      }
+
+      code {
+        font-size: 0.8rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    
+    <header>
+      <div class="header-badge">
+        <svg style="width:14px; height:14px; fill:currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+        <span>Installation Portal</span>
+      </div>
+      <h1>YT-AI-M</h1>
+      <p>Your Ultimate Setup & Installation Companion Guide. Get the microservice-based AI video automation suite up and running.</p>
+    </header>
+
+    <!-- Dashboard Panel -->
+    <div class="dashboard-panel">
+      <div class="progress-info">
+        <div class="progress-title">
+          <span>🚀 Overall Installation Progress</span>
+          <span id="pct-number" style="color: var(--primary-hover); font-family: var(--font-mono); font-weight: 700;">0%</span>
+        </div>
+        <div class="progress-bar-container">
+          <div id="progress-fill" class="progress-bar-fill"></div>
+        </div>
+        <div class="progress-text" id="progress-desc">Mark tasks in the sections below to track status</div>
+      </div>
+
+      <div class="platform-selector">
+        <span class="platform-label">Choose Platform</span>
+        <div class="os-tabs">
+          <button class="os-tab-btn active" onclick="switchOS('linux-mac')">
+            <span>🐧</span> Linux / macOS
+          </button>
+          <button class="os-tab-btn" onclick="switchOS('windows-wsl')">
+            <span>🪟</span> Windows (WSL)
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Layout -->
+    <div class="layout-grid">
+      
+      <!-- Sidebar Nav -->
+      <div class="sidebar">
+        <div class="nav-card">
+          <div class="nav-card-title">Setup Steps</div>
+          <ul class="nav-list">
+            <li>
+              <a href="#clone" class="nav-link active" id="nav-clone">
+                <div class="nav-link-content">
+                  <svg class="nav-icon" viewBox="0 0 24 24"><path d="M19 8h-3V5c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h3v3c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6-3h3c.55 0 1 .45 1 1v3H9c-.55 0-1-.45-1-1V5h5zM4 15V5h3v9c0 .55.45 1 1 1h7c0 .55-.45 1-1 1H5c-.55 0-1-.45-1-1zm15 4H9v-9h10v9z"/></svg>
+                  <span>Clone Repository</span>
+                </div>
+                <span class="nav-check">✓</span>
+              </a>
+            </li>
+            <li>
+              <a href="#system" class="nav-link" id="nav-system">
+                <div class="nav-link-content">
+                  <svg class="nav-icon" viewBox="0 0 24 24"><path d="M20 18c1.1 0 1.99-.9 1.99-2L22 6c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2H0v2h24v-2h-4zM4 6h16v10H4V6z"/></svg>
+                  <span>System Prerequisites</span>
+                </div>
+                <span class="nav-check">✓</span>
+              </a>
+            </li>
+            <li>
+              <a href="#python" class="nav-link" id="nav-python">
+                <div class="nav-link-content">
+                  <svg class="nav-icon" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.53c-.26-.81-1-1.4-1.9-1.4h-1v-3c0-.55-.45-1-1-1h-6v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>
+                  <span>Python Environment</span>
+                </div>
+                <span class="nav-check">✓</span>
+              </a>
+            </li>
+            <li>
+              <a href="#ollama" class="nav-link" id="nav-ollama">
+                <div class="nav-link-content">
+                  <svg class="nav-icon" viewBox="0 0 24 24"><path d="M19 13H5v-2h14v2zM12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17h-2v-2h2v2zm2.07-7.75l-1.41 1.41C12.42 13.9 12 14.7 12 15.5V16h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41 0-1.1-.9-2-2-2s-2 .9-2 2H7c0-2.76 2.24-5 5-5s5 2.24 5 5c0 1.04-.42 1.99-1.07 2.75z"/></svg>
+                  <span>Ollama LLM Host</span>
+                </div>
+                <span class="nav-check">✓</span>
+              </a>
+            </li>
+            <li>
+              <a href="#tts" class="nav-link" id="nav-tts">
+                <div class="nav-link-content">
+                  <svg class="nav-icon" viewBox="0 0 24 24"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg>
+                  <span>Qwen3-TTS Setup</span>
+                </div>
+                <span class="nav-check">✓</span>
+              </a>
+            </li>
+            <li>
+              <a href="#searxng" class="nav-link" id="nav-searxng">
+                <div class="nav-link-content">
+                  <svg class="nav-icon" viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+                  <span>SearXNG Search</span>
+                </div>
+                <span class="nav-check">✓</span>
+              </a>
+            </li>
+            <li>
+              <a href="#youtube" class="nav-link" id="nav-youtube">
+                <div class="nav-link-content">
+                  <svg class="nav-icon" viewBox="0 0 24 24"><path d="M23 12c0 3.07-1.63 5.7-4.07 7.15L12 15V9l6.93-4.15C21.37 6.3 23 8.93 23 12zM12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z"/></svg>
+                  <span>YouTube OAuth</span>
+                </div>
+                <span class="nav-check">✓</span>
+              </a>
+            </li>
+            <li>
+              <a href="#run" class="nav-link" id="nav-run">
+                <div class="nav-link-content">
+                  <svg class="nav-icon" viewBox="0 0 24 24"><path d="M5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82zM12 3L1 9l11 6 9-4.91V17h2V9L12 3z"/></svg>
+                  <span>Start Services</span>
+                </div>
+                <span class="nav-check">✓</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Main Contents -->
+      <div class="content-area">
+
+        <!-- 1. Clone -->
+        <div class="section-card" id="clone">
+          <div class="section-header">
+            <h2 class="section-title">
+              <span class="section-title-icon">📂</span>
+              <span>1. Clone Repository</span>
+            </h2>
+          </div>
+          <p class="section-desc">First, clone the project repository from GitHub to your local environment and enter the root folder.</p>
+          
+          <div class="step-list">
+            <div class="step-item">
+              <div class="step-title-row">
+                <span class="step-number">Step 1.1:</span>
+                <span class="step-title-text">Clone the Git Repository</span>
+              </div>
+              <p>Run this command to pull the latest codebase:</p>
+              <div class="code-container">
+                <div class="code-header">
+                  <span class="code-lang">Bash</span>
+                  <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                </div>
+                <div class="code-body">
+                  <pre><code>git clone https://github.com/yashNiwane/YT-AI-M.git</code></pre>
+                </div>
+              </div>
+            </div>
+
+            <div class="step-item">
+              <div class="step-title-row">
+                <span class="step-number">Step 1.2:</span>
+                <span class="step-title-text">Navigate into the Project Folder</span>
+              </div>
+              <p>Change your terminal directory to the cloned workspace to run setup commands:</p>
+              <div class="code-container">
+                <div class="code-header">
+                  <span class="code-lang">Bash</span>
+                  <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                </div>
+                <div class="code-body">
+                  <pre><code>cd YT-AI-M</code></pre>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <h3>Interactive Checklist</h3>
+          <div class="checklist-container">
+            <div class="checklist-row" onclick="toggleCheck('clone-1')">
+              <div class="checklist-check" id="chk-clone-1">✓</div>
+              <div class="checklist-content">
+                <h4>Codebase Downloaded</h4>
+                <p>Repository cloned successfully into your workspace directory.</p>
+              </div>
+            </div>
+            <div class="checklist-row" onclick="toggleCheck('clone-2')">
+              <div class="checklist-check" id="chk-clone-2">✓</div>
+              <div class="checklist-content">
+                <h4>Working Directory Configured</h4>
+                <p>Terminal terminal context active in the project root directory.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- 2. System -->
+        <div class="section-card" id="system">
+          <div class="section-header">
+            <h2 class="section-title">
+              <span class="section-title-icon">💻</span>
+              <span>2. System Prerequisites</span>
+            </h2>
+          </div>
+          
+          <!-- WSL Specific Stuff -->
+          <div class="os-specific windows-wsl">
+            <p class="section-desc">Windows does not natively support Manim Community compilation and CUDA libraries as seamlessly as Linux. We mandate installing <strong>WSL2 (Windows Subsystem for Linux)</strong> first.</p>
+            
+            <div class="step-list">
+              <div class="step-item">
+                <div class="step-title-row">
+                  <span class="step-number">Step 2.1:</span>
+                  <span class="step-title-text">Install WSL2</span>
+                </div>
+                <p>Open <strong>PowerShell</strong> or <strong>Command Prompt</strong> as Administrator and execute:</p>
+                <div class="code-container">
+                  <div class="code-header">
+                    <span class="code-lang">Powershell (Admin)</span>
+                    <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                  </div>
+                  <div class="code-body">
+                    <pre><code>wsl --install</code></pre>
+                  </div>
+                </div>
+                <p>This installs the default Ubuntu distribution. Restart your computer when prompted to complete the setup.</p>
+              </div>
+
+              <div class="step-item">
+                <div class="step-title-row">
+                  <span class="step-number">Step 2.2:</span>
+                  <span class="step-title-text">Ubuntu Setup & Package Upgrades</span>
+                </div>
+                <p>Launch the newly installed Ubuntu terminal from your start menu. Complete the account setup (enter username and password) and run system upgrades:</p>
+                <div class="code-container">
+                  <div class="code-header">
+                    <span class="code-lang">Bash (WSL)</span>
+                    <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                  </div>
+                  <div class="code-body">
+                    <pre><code>sudo apt update && sudo apt upgrade -y</code></pre>
+                  </div>
+                </div>
+              </div>
+
+              <div class="step-item">
+                <div class="step-title-row">
+                  <span class="step-number">Step 2.3:</span>
+                  <span class="step-title-text">Install Core Linux Libraries</span>
+                </div>
+                <p>Install python utilities and compile assets within WSL:</p>
+                <div class="code-container">
+                  <div class="code-header">
+                    <span class="code-lang">Bash (WSL)</span>
+                    <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                  </div>
+                  <div class="code-body">
+                    <pre><code>sudo apt install -y python3 python3-pip python3-venv build-essential pkg-config libpango1.0-dev libcairo2-dev libgif-dev freeglut3-dev libpng-dev libjpeg-dev libsndfile1</code></pre>
+                  </div>
+                </div>
+              </div>
+
+              <div class="step-item">
+                <div class="step-title-row">
+                  <span class="step-number">Step 2.4:</span>
+                  <span class="step-title-text">Install FFmpeg & Manim System Tools</span>
+                </div>
+                <p>Install <code>ffmpeg</code> (used for stitching/trimming) and <code>manim</code> prerequisites:</p>
+                <div class="code-container">
+                  <div class="code-header">
+                    <span class="code-lang">Bash (WSL)</span>
+                    <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                  </div>
+                  <div class="code-body">
+                    <pre><code>sudo apt install -y ffmpeg</code></pre>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Linux/macOS Specific Stuff -->
+          <div class="os-specific linux-mac active">
+            <p class="section-desc">Linux and macOS environments natively support the required media processing tools. We use system package managers to obtain <strong>FFmpeg</strong> and <strong>Manim</strong> dependencies.</p>
+            
+            <div class="step-list">
+              <div class="step-item">
+                <div class="step-title-row">
+                  <span class="step-number">Step 2.1:</span>
+                  <span class="step-title-text">Ubuntu / Debian System Requirements</span>
+                </div>
+                <p>Install system-wide development, audio and font-rendering libraries:</p>
+                <div class="code-container">
+                  <div class="code-header">
+                    <span class="code-lang">Bash</span>
+                    <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                  </div>
+                  <div class="code-body">
+                    <pre><code>sudo apt update && sudo apt install -y python3-pip python3-venv build-essential pkg-config libpango1.0-dev libcairo2-dev libgif-dev ffmpeg libsndfile1</code></pre>
+                  </div>
+                </div>
+              </div>
+
+              <div class="step-item">
+                <div class="step-title-row">
+                  <span class="step-number">Step 2.2:</span>
+                  <span class="step-title-text">macOS Requirements (Homebrew)</span>
+                </div>
+                <p>If you are running macOS, use <strong>Homebrew</strong> to install these requirements:</p>
+                <div class="code-container">
+                  <div class="code-header">
+                    <span class="code-lang">Homebrew (macOS)</span>
+                    <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                  </div>
+                  <div class="code-body">
+                    <pre><code>brew install pyenv ffmpeg pango pkg-config libffi libpng libjpeg giflib libsndfile</code></pre>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <h3>Interactive Checklist</h3>
+          <div class="checklist-container">
+            <div class="checklist-row" onclick="toggleCheck('sys-1')">
+              <div class="checklist-check" id="chk-sys-1">✓</div>
+              <div class="checklist-content">
+                <h4>System CLI Utilities Installed</h4>
+                <p>Ubuntu/WSL packages are up-to-date and dependencies like libpango and libsndfile are present.</p>
+              </div>
+            </div>
+            <div class="checklist-row" onclick="toggleCheck('sys-2')">
+              <div class="checklist-check" id="chk-sys-2">✓</div>
+              <div class="checklist-content">
+                <h4>FFmpeg & FFprobe verified</h4>
+                <p>Run <code>ffmpeg -version</code> and ensure it successfully outputs active version configs.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. Python Environment -->
+        <div class="section-card" id="python">
+          <div class="section-header">
+            <h2 class="section-title">
+              <span class="section-title-icon">🐍</span>
+              <span>3. Python Environment</span>
+            </h2>
+          </div>
+          <p class="section-desc">Ensure you run a virtual environment to prevent dependency conflicts. We recommend **Python 3.11.15** (which is verified and active) and using <code>uv</code>.</p>
+          
+          <div class="step-list">
+            <div class="step-item">
+              <div class="step-title-row">
+                <span class="step-number">Step 3.1:</span>
+                <span class="step-title-text">Initialize Virtual Environment</span>
+              </div>
+              <p>Navigate to the project root directory and create the virtual environment directory:</p>
+              <div class="code-container">
+                <div class="code-header">
+                  <span class="code-lang">Bash</span>
+                  <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                </div>
+                <div class="code-body">
+                  <pre><code>python3 -m venv .venv
+source .venv/bin/activate</code></pre>
+                </div>
+              </div>
+            </div>
+
+            <div class="step-item">
+              <div class="step-title-row">
+                <span class="step-number">Step 3.2:</span>
+                <span class="step-title-text">Install Dependencies</span>
+              </div>
+              <p>Install the required Python modules from the project's frozen requirements configuration:</p>
+              <div class="code-container">
+                <div class="code-header">
+                  <span class="code-lang">uv</span>
+                  <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                </div>
+                <div class="code-body">
+                  <pre><code>uv pip install -r requirements.txt</code></pre>
+                </div>
+              </div>
+              <div class="alert-box info">
+                <div class="alert-icon">💡</div>
+                <div class="alert-content">If you are not using <strong>uv</strong>, you can fall back to standard pip: <code>pip install -r requirements.txt</code>.</div>
+              </div>
+            </div>
+
+            <div class="step-item">
+              <div class="step-title-row">
+                <span class="step-number">Step 3.3:</span>
+                <span class="step-title-text">Setup Environment File</span>
+              </div>
+              <p>Copy the template configuration file to <code>.env</code> in the project root directory:</p>
+              <div class="code-container">
+                <div class="code-header">
+                  <span class="code-lang">Bash</span>
+                  <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                </div>
+                <div class="code-body">
+                  <pre><code>cp .env.example .env</code></pre>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <h3>Interactive Checklist</h3>
+          <div class="checklist-container">
+            <div class="checklist-row" onclick="toggleCheck('py-1')">
+              <div class="checklist-check" id="chk-py-1">✓</div>
+              <div class="checklist-content">
+                <h4>Venv Created & Active</h4>
+                <p>Virtual environment active with <code>(.venv)</code> prepended in terminal prompt.</p>
+              </div>
+            </div>
+            <div class="checklist-row" onclick="toggleCheck('py-2')">
+              <div class="checklist-check" id="chk-py-2">✓</div>
+              <div class="checklist-content">
+                <h4>Packages Installed Successfully</h4>
+                <p>Python dependencies fully compiled and verified.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. Ollama -->
+        <div class="section-card" id="ollama">
+          <div class="section-header">
+            <h2 class="section-title">
+              <span class="section-title-icon">🤖</span>
+              <span>4. Ollama LLM Host</span>
+            </h2>
+          </div>
+          <p class="section-desc">Ollama serves the local LLM used to write narrative scripts, design scene continuity, inspect Manim syntax, and troubleshoot errors. Ensure Ollama is active on port <code>11434</code>.</p>
+
+          <div class="step-list">
+            <div class="step-item">
+              <div class="step-title-row">
+                <span class="step-number">Step 4.1:</span>
+                <span class="step-title-text">Install Ollama CLI</span>
+              </div>
+              <p>Install Ollama via the official shell script installer:</p>
+              <div class="code-container">
+                <div class="code-header">
+                  <span class="code-lang">Bash</span>
+                  <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                </div>
+                <div class="code-body">
+                  <pre><code>curl -fsSL https://ollama.com/install.sh | sh</code></pre>
+                </div>
+              </div>
+            </div>
+
+            <div class="step-item">
+              <div class="step-title-row">
+                <span class="step-number">Step 4.2:</span>
+                <span class="step-title-text">Pull the Required Model</span>
+              </div>
+              <p>By default, the script and video generators are configured to use <code>gemma4:31b-cloud</code> or alternative models. Pull your preferred model (e.g., <code>qwen2.5-coder:7b</code> or <code>gemma2:27b</code>):</p>
+              <div class="code-container">
+                <div class="code-header">
+                  <span class="code-lang">Bash</span>
+                  <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                </div>
+                <div class="code-body">
+                  <pre><code>ollama pull qwen2.5-coder:7b</code></pre>
+                </div>
+              </div>
+              <p>Make sure to update <code>OLLAMA_MODEL</code> and <code>VISUAL_PLANNER_MODEL</code> in your local <code>.env</code> file if you change the model name!</p>
+            </div>
+          </div>
+
+          <h3>Interactive Checklist</h3>
+          <div class="checklist-container">
+            <div class="checklist-row" onclick="toggleCheck('oll-1')">
+              <div class="checklist-check" id="chk-oll-1">✓</div>
+              <div class="checklist-content">
+                <h4>Ollama Service Active</h4>
+                <p>Ollama server active. Test by visiting <code>http://localhost:11434</code> in a web browser.</p>
+              </div>
+            </div>
+            <div class="checklist-row" onclick="toggleCheck('oll-2')">
+              <div class="checklist-check" id="chk-oll-2">✓</div>
+              <div class="checklist-content">
+                <h4>Model downloaded</h4>
+                <p>Verify model exists locally by running <code>ollama list</code>.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5. TTS -->
+        <div class="section-card" id="tts">
+          <div class="section-header">
+            <h2 class="section-title">
+              <span class="section-title-icon">🔊</span>
+              <span>5. Qwen3-TTS Setup</span>
+            </h2>
+          </div>
+          <p class="section-desc">The Audio Service runs a local speech generation pipeline using <strong>Qwen3-TTS</strong>. It converts narrations to high-quality audio formats.</p>
+
+          <div class="step-list">
+            <div class="step-item">
+              <div class="step-title-row">
+                <span class="step-number">Step 5.1:</span>
+                <span class="step-title-text">Verify PyTorch and Audio Drivers</span>
+              </div>
+              <p>The service will check if CUDA/GPU is available. Otherwise, it defaults to CPU execution. Ensure your python shell can load torch:</p>
+              <div class="code-container">
+                <div class="code-header">
+                  <span class="code-lang">Python CLI</span>
+                  <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                </div>
+                <div class="code-body">
+                  <pre><code>python -c "import torch; print('CUDA Ready:', torch.cuda.is_available())"</code></pre>
+                </div>
+              </div>
+            </div>
+
+            <div class="step-item">
+              <div class="step-title-row">
+                <span class="step-number">Step 5.2:</span>
+                <span class="step-title-text">Download Weights & Choose Parameter Size</span>
+              </div>
+              <p>On the first audio generation, model weights will download automatically from Hugging Face. The system is preset to load the **0.6B voice cloning base model** (<code>Qwen/Qwen3-TTS-12Hz-0.6B-Base</code>, ~1.8GB disk space). It uses this model to clone voices from sample WAV/MP3 files. If no custom reference file is provided in a request, the system automatically falls back to one of the default voices in the <code>audio-sample</code> folder (e.g. <code>mike.mp3</code>) so that voice cloning is always active. If you wish to use alternative configurations (like the 1.7B VoiceDesign model), you can update the <code>TTS_MODEL_NAME</code> environment variable in your <code>.env</code>.</p>
+              <p>Install <code>hf-transfer</code> to accelerate weight downloads:</p>
+              <div class="code-container">
+                <div class="code-header">
+                  <span class="code-lang">Bash</span>
+                  <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                </div>
+                <div class="code-body">
+                  <pre><code>pip install hf-transfer</code></pre>
+                </div>
+              </div>
+            </div>
+
+            <div class="step-item">
+              <div class="step-title-row">
+                <span class="step-number">Step 5.3:</span>
+                <span class="step-title-text">Troubleshoot libsndfile (If needed)</span>
+              </div>
+              <p>If you see a <code>soundfile OSError: sndfile library not found</code>, make sure you ran Step 2.3 and installed <code>libsndfile1</code> on Ubuntu/WSL, or <code>brew install libsndfile</code> on macOS.</p>
+            </div>
+          </div>
+
+          <h3>Interactive Checklist</h3>
+          <div class="checklist-container">
+            <div class="checklist-row" onclick="toggleCheck('tts-1')">
+              <div class="checklist-check" id="chk-tts-1">✓</div>
+              <div class="checklist-content">
+                <h4>PyTorch Functional</h4>
+                <p>Torch successfully imported and GPU support confirmed if a compatible Nvidia GPU is present.</p>
+              </div>
+            </div>
+            <div class="checklist-row" onclick="toggleCheck('tts-2')">
+              <div class="checklist-check" id="chk-tts-2">✓</div>
+              <div class="checklist-content">
+                <h4>Audio Service Prerequisites Ready</h4>
+                <p>Dependencies <code>soundfile</code> and <code>qwen-tts</code> are installed and compile correctly.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 6. SearXNG -->
+        <div class="section-card" id="searxng">
+          <div class="section-header">
+            <h2 class="section-title">
+              <span class="section-title-icon">🔍</span>
+              <span>6. SearXNG Search Service (Optional)</span>
+            </h2>
+          </div>
+          <p class="section-desc">SearXNG enables the Internet Search Service on port <code>8005</code>, allowing the script service to research facts and incorporate current data into scripts.</p>
+
+          <div class="step-list">
+            <div class="step-item">
+              <div class="step-title-row">
+                <span class="step-number">Step 6.1:</span>
+                <span class="step-title-text">Run SearXNG via Docker</span>
+              </div>
+              <p>Run SearXNG inside a Docker container on port <code>8080</code>:</p>
+              <div class="code-container">
+                <div class="code-header">
+                  <span class="code-lang">Bash</span>
+                  <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                </div>
+                <div class="code-body">
+                  <pre><code>docker run -d -p 8080:8080 --name searxng searxng/searxng</code></pre>
+                </div>
+              </div>
+            </div>
+
+            <div class="step-item">
+              <div class="step-title-row">
+                <span class="step-number">Step 6.2:</span>
+                <span class="step-title-text">Verify JSON Output Format</span>
+              </div>
+              <p>To ensure our Search service can query SearXNG, edit SearXNG's config to enable JSON formatting or test it via curl:</p>
+              <div class="code-container">
+                <div class="code-header">
+                  <span class="code-lang">Bash</span>
+                  <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                </div>
+                <div class="code-body">
+                  <pre><code>curl "http://localhost:8080/search?q=test&format=json"</code></pre>
+                </div>
+              </div>
+              <p>If this returns raw JSON text containing search results, SearXNG is configured correctly.</p>
+            </div>
+          </div>
+
+          <h3>Interactive Checklist</h3>
+          <div class="checklist-container">
+            <div class="checklist-row" onclick="toggleCheck('srch-1')">
+              <div class="checklist-check" id="chk-srch-1">✓</div>
+              <div class="checklist-content">
+                <h4>SearXNG Container Running</h4>
+                <p>Docker container running and port 8080 active.</p>
+              </div>
+            </div>
+            <div class="checklist-row" onclick="toggleCheck('srch-2')">
+              <div class="checklist-check" id="chk-srch-2">✓</div>
+              <div class="checklist-content">
+                <h4>JSON API Working</h4>
+                <p>Test request returned valid search results formatted in JSON.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 7. YouTube OAuth -->
+        <div class="section-card" id="youtube">
+          <div class="section-header">
+            <h2 class="section-title">
+              <span class="section-title-icon">📺</span>
+              <span>7. YouTube OAuth (Optional)</span>
+            </h2>
+          </div>
+          <p class="section-desc">Set up a Google Cloud project to allow automated uploads to YouTube. Never commit these files to Git.</p>
+
+          <div class="step-list">
+            <div class="step-item">
+              <div class="step-title-row">
+                <span class="step-number">Step 7.1:</span>
+                <span class="step-title-text">Create Google Cloud Project</span>
+              </div>
+              <p>Go to the Google Cloud Console, create a project, and enable the <strong>YouTube Data API v3</strong>.</p>
+            </div>
+
+            <div class="step-item">
+              <div class="step-title-row">
+                <span class="step-number">Step 7.2:</span>
+                <span class="step-title-text">Download Client Credentials</span>
+              </div>
+              <p>Configure the OAuth Consent Screen (Internal or Test users) and create an **OAuth Client ID** credential. Download the JSON file.</p>
+            </div>
+
+            <div class="step-item">
+              <div class="step-title-row">
+                <span class="step-number">Step 7.3:</span>
+                <span class="step-title-text">Place Credentials in Secrets</span>
+              </div>
+              <p>Save the JSON file in the project folder under <code>.secrets</code>. The file name must match the client secret pattern:</p>
+              <div class="code-container">
+                <div class="code-header">
+                  <span class="code-lang">Path Structure</span>
+                  <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                </div>
+                <div class="code-body">
+                  <pre><code>.secrets/client_secret_xxxxxxxx.json</code></pre>
+                </div>
+              </div>
+              <div class="alert-box warning">
+                <div class="alert-icon">⚠️</div>
+                <div class="alert-content">The <code>.gitignore</code> file is pre-configured to ignore all files inside <code>.secrets/</code>. Never push your keys or OAuth client details to a public repository!</div>
+              </div>
+            </div>
+          </div>
+
+          <h3>Interactive Checklist</h3>
+          <div class="checklist-container">
+            <div class="checklist-row" onclick="toggleCheck('yt-1')">
+              <div class="checklist-check" id="chk-yt-1">✓</div>
+              <div class="checklist-content">
+                <h4>Secrets Folder Set Up</h4>
+                <p>The <code>.secrets</code> folder exists in your project root.</p>
+              </div>
+            </div>
+            <div class="checklist-row" onclick="toggleCheck('yt-2')">
+              <div class="checklist-check" id="chk-yt-2">✓</div>
+              <div class="checklist-content">
+                <h4>Client Secret JSON Saved</h4>
+                <p>OAuth JSON file placed in the correct location and recognized.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 8. Run -->
+        <div class="section-card" id="run">
+          <div class="section-header">
+            <h2 class="section-title">
+              <span class="section-title-icon">🚀</span>
+              <span>8. Start Services</span>
+            </h2>
+          </div>
+          <p class="section-desc">Once all steps are verified, use the global supervisor script to boot all 6 microservices concurrently.</p>
+
+          <div class="step-list">
+            <div class="step-item">
+              <div class="step-title-row">
+                <span class="step-number">Step 8.1:</span>
+                <span class="step-title-text">Execute Supervisor Script</span>
+              </div>
+              <p>Run the supervisor within your activated virtual environment:</p>
+              <div class="code-container">
+                <div class="code-header">
+                  <span class="code-lang">Bash</span>
+                  <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                </div>
+                <div class="code-body">
+                  <pre><code>python run_all.py</code></pre>
+                </div>
+              </div>
+              <p>This automatically discovers the client secrets, sets configurations, starts script, audio, video, search, and YouTube modules, and logs them in real time.</p>
+            </div>
+
+            <div class="step-item">
+              <div class="step-title-row">
+                <span class="step-number">Step 8.2:</span>
+                <span class="step-title-text">Open Video Automation Dashboard</span>
+              </div>
+              <p>Once started, access the Web UI dashboard on the Orchestrator service port:</p>
+              <div class="code-container">
+                <div class="code-header">
+                  <span class="code-lang">Web URL</span>
+                  <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                </div>
+                <div class="code-body">
+                  <pre><code>http://localhost:8000</code></pre>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <h3>Interactive Checklist</h3>
+          <div class="checklist-container">
+            <div class="checklist-row" onclick="toggleCheck('run-1')">
+              <div class="checklist-check" id="chk-run-1">✓</div>
+              <div class="checklist-content">
+                <h4>Supervisor Script active</h4>
+                <p>All microservices started and running with colored log streams.</p>
+              </div>
+            </div>
+            <div class="checklist-row" onclick="toggleCheck('run-2')">
+              <div class="checklist-check" id="chk-run-2">✓</div>
+              <div class="checklist-content">
+                <h4>Dashboard accessible</h4>
+                <p>Dashboard loaded in your web browser and ready for video generation requests.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <footer>
+      <p>YT-AI-M Video Automation Suite &copy; 2026. Made with ❤️ for educational creators.</p>
+    </footer>
+
+  </div>
+
+  <script>
+    // OS Tabs switching logic
+    function switchOS(os) {
+      document.querySelectorAll('.os-tab-btn').forEach(btn => {
+        btn.classList.remove('active');
+      });
+      document.querySelectorAll('.os-specific').forEach(el => {
+        el.classList.remove('active');
+      });
+      
+      const eventTarget = event.currentTarget;
+      eventTarget.classList.add('active');
+      
+      document.querySelectorAll('.' + os).forEach(el => {
+        el.classList.add('active');
+      });
+    }
+
+    // Code copying utility
+    function copyCode(btn) {
+      const container = btn.closest('.code-container');
+      const code = container.querySelector('code').innerText;
+      
+      navigator.clipboard.writeText(code).then(() => {
+        btn.innerText = 'Copied!';
+        btn.classList.add('copied');
+        setTimeout(() => {
+          btn.innerText = 'Copy';
+          btn.classList.remove('copied');
+        }, 2000);
+      });
+    }
+
+    // Checklist tracking state
+    const checklistState = {
+      'clone-1': false,
+      'clone-2': false,
+      'sys-1': false,
+      'sys-2': false,
+      'py-1': false,
+      'py-2': false,
+      'oll-1': false,
+      'oll-2': false,
+      'tts-1': false,
+      'tts-2': false,
+      'srch-1': false,
+      'srch-2': false,
+      'yt-1': false,
+      'yt-2': false,
+      'run-1': false,
+      'run-2': false
+    };
+
+    function toggleCheck(id) {
+      const row = event.currentTarget;
+      checklistState[id] = !checklistState[id];
+      
+      if (checklistState[id]) {
+        row.classList.add('checked');
+      } else {
+        row.classList.remove('checked');
+      }
+      
+      updateOverallProgress();
+    }
+
+    function updateOverallProgress() {
+      const total = Object.keys(checklistState).length;
+      let checkedCount = 0;
+      
+      Object.keys(checklistState).forEach(key => {
+        if (checklistState[key]) {
+          checkedCount++;
+        }
+      });
+      
+      const percentage = Math.round((checkedCount / total) * 100);
+      
+      // Update progress bar
+      document.getElementById('progress-fill').style.width = percentage + '%';
+      document.getElementById('pct-number').innerText = percentage + '%';
+      
+      // Update sidebar nav checklist checks
+      updateSidebarCheckmarks();
+
+      // Dynamic feedback descriptions
+      const desc = document.getElementById('progress-desc');
+      if (percentage === 0) {
+        desc.innerText = 'Mark tasks in the sections below to track status';
+      } else if (percentage < 30) {
+        desc.innerText = 'Prerequisites set up. Proceed to environment activation...';
+      } else if (percentage < 60) {
+        desc.innerText = 'Services configurations initiated. Keep going!';
+      } else if (percentage < 90) {
+        desc.innerText = 'Almost ready! Prepare the supervisor execution...';
+      } else if (percentage === 100) {
+        desc.innerText = 'All steps completed! Open http://localhost:8000 and create!';
+        desc.style.color = 'var(--primary-hover)';
+      } else {
+        desc.style.color = 'var(--text-muted)';
+      }
+    }
+
+    function updateSidebarCheckmarks() {
+      const sections = {
+        'clone': ['clone-1', 'clone-2'],
+        'system': ['sys-1', 'sys-2'],
+        'python': ['py-1', 'py-2'],
+        'ollama': ['oll-1', 'oll-2'],
+        'tts': ['tts-1', 'tts-2'],
+        'searxng': ['srch-1', 'srch-2'],
+        'youtube': ['yt-1', 'yt-2'],
+        'run': ['run-1', 'run-2']
+      };
+
+      Object.keys(sections).forEach(sec => {
+        const navLink = document.getElementById('nav-' + sec);
+        if (!navLink) return;
+        
+        const allDone = sections[sec].every(key => checklistState[key]);
+        if (allDone) {
+          navLink.classList.add('completed');
+        } else {
+          navLink.classList.remove('completed');
+        }
+      });
+    }
+
+    // Smooth navigation highlighting
+    window.addEventListener('scroll', () => {
+      const scrollPos = window.scrollY + 100;
+      document.querySelectorAll('.section-card').forEach(section => {
+        const id = section.getAttribute('id');
+        const navLink = document.getElementById('nav-' + id);
+        
+        if (scrollPos >= section.offsetTop && scrollPos < section.offsetTop + section.offsetHeight) {
+          document.querySelectorAll('.nav-link').forEach(link => link.classList.remove('active'));
+          if (navLink) navLink.classList.add('active');
+        }
+      });
+    });
+  </script>
+</body>
+</html>
